@@ -18,6 +18,9 @@ import CardsPage from './pages/story/CardsPage';
 import CardDetailPage from './pages/story/CardDetailPage';
 import { lazy, Suspense } from 'react';
 // Faith pages load on demand (Nabil, 2026-11-15: keeps first paint light; 99 Names + 116 du'as are heavy).
+const ThoughtCheckPage = lazy(() => import('./pages/faith/ThoughtCheckPage'));
+const TwoHalvesPage = lazy(() => import('./pages/faith/TwoHalvesPage'));
+const FoundationsPage = lazy(() => import('./pages/faith/FoundationsPage'));
 const FaithHubPage = lazy(() => import('./pages/faith/FaithHubPage'));
 const CamelPage = lazy(() => import('./pages/faith/CamelPage'));
 const DhikrPage = lazy(() => import('./pages/faith/DhikrPage'));
@@ -99,6 +102,9 @@ export default function App() {
           <Route path="/faith/deliverances" element={<PageTransition><DeliverancesPage /></PageTransition>} />
           <Route path="/faith/tawbah" element={<PageTransition><TawbahPage /></PageTransition>} />
           <Route path="/faith/mercies" element={<PageTransition><MerciesPage /></PageTransition>} />
+          <Route path="/faith/thought-check" element={<PageTransition><ThoughtCheckPage /></PageTransition>} />
+          <Route path="/faith/two-halves" element={<PageTransition><TwoHalvesPage /></PageTransition>} />
+          <Route path="/faith/foundations" element={<PageTransition><FoundationsPage /></PageTransition>} />
           <Route path="/faith/home" element={<PageTransition><HomePage /></PageTransition>} />
           <Route path="/reflect/muhasabah" element={<PageTransition><MuhasabahPage /></PageTransition>} />
           <Route path="/progress/signs" element={<PageTransition><SignsPage /></PageTransition>} />

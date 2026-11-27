@@ -82,6 +82,35 @@ export const GAMEPLAN_DUAS: Dua[] = [
     translation: 'In the name of Allah, I place my trust in Allah; there is no might nor power except with Allah.',
     source: 'Sunan Abi Dawud 5095; Jami at-Tirmidhi 3426 (sahih)', when: 'Each time you step out for work or travel.', target: 1,
   },
+  /* v3.3 Return to Mercy — from the Qaf diagnostic (2026-11-26). */
+  {
+    id: 'yahayy', title: 'Ya Hayy, Ya Qayyum — heavy burden',
+    arabic: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ',
+    transliteration: "Ya Hayyu ya Qayyum, bi-rahmatika astaghith, aslih li sha'ni kullahu, wa la takilni ila nafsi tarfata 'ayn.",
+    translation: 'O Ever-Living, O Sustainer, by Your mercy I seek assistance; rectify for me all of my affairs, and do not leave me to myself even for the blink of an eye.',
+    source: 'Sunan al-Nasa’i al-Kubra 10405 — graded hasan ⚠ verify', when: '1× morning and 1× evening, to break anxiety and heavy burden.', target: 1,
+  },
+  {
+    id: 'yunus', title: 'The prayer of Yunus — overwhelmed',
+    arabic: 'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',
+    transliteration: 'La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin.',
+    translation: 'There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.',
+    source: 'Qur’an 21:87; Jami at-Tirmidhi 3505 — no Muslim calls with it in distress except that Allah relieves him', when: 'When overwhelmed or distressed.', target: 3,
+  },
+  {
+    id: 'abduk', title: 'Inner renewal — “I am Your servant”',
+    arabic: 'اللَّهُمَّ إِنِّي عَبْدُكَ، ابْنُ عَبْدِكَ، ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الْغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلَاءَ حُزْنِي، وَذَهَابَ هَمِّي',
+    transliteration: "Allahumma inni 'abduka, ibnu 'abdika, ibnu amatika, nasiyati bi-yadika, madin fiyya hukmuka, 'adlun fiyya qada'uka… an taj'alal-Qur'ana rabi'a qalbi, wa nura sadri, wa jala'a huzni, wa dhahaba hammi.",
+    translation: 'O Allah, I am Your servant, the son of Your servant, the son of Your maidservant. My forelock is in Your hand, Your command over me is ever executed and Your decree over me is just. I ask You by every Name belonging to You… that You make the Quran the spring of my heart, the light of my chest, the banisher of my grief, and the reliever of my anxiety.',
+    source: 'Musnad Ahmad 3712 — graded sahih by scholars', when: 'When grief or anxiety settles in.', target: 1,
+  },
+  {
+    id: 'sayyid', title: 'Sayyid al-Istighfar — fear of past sins',
+    arabic: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+    transliteration: "Allahumma anta Rabbi, la ilaha illa ant, khalaqtani wa ana 'abduk, wa ana 'ala 'ahdika wa wa'dika mastata't, a'udhu bika min sharri ma sana't, abu'u laka bi-ni'matika 'alayya, wa abu'u laka bi-dhanbi faghfir li, fa-innahu la yaghfirudh-dhunuba illa ant.",
+    translation: 'O Allah, You are my Lord; none has the right to be worshipped but You. You created me and I am Your servant, and I abide by Your covenant and promise as best as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me, and I acknowledge my sin, so forgive me, for none forgives sins except You.',
+    source: 'Sahih al-Bukhari 6306', when: '1× morning and 1× evening.', target: 1,
+  },
 ];
 
 /* ── Anchor Names (gameplan §2) ────────────────────────────────────── */

@@ -49,3 +49,7 @@ Al-Ghazali's *Rubʿ al-Munjiyāt* (Iḥyā' Book 4, books 31–40) as one path t
 - **/faith/mercies**: a Mercies journal for fear and hope, with "Show me one" for anxious moments.
 - **Reframe cards** show a "Deliverance" chip mapped from their tags.
 - Dexie v7 (additive): `tawbahLogs`, `mercies`. `check:citations` now covers `munjiyat.ts`.
+
+
+## v3.3 — Return to Mercy
+Thought check (`/faith/thought-check`), Two halves nightly audit (`/faith/two-halves`), Return to mercy foundations (`/faith/foundations`), and four new du'as (Ya Hayy, Yunus, Allahumma inni 'abduk, Sayyid al-Istighfar). Source: the Qaf AI diagnostic. See `docs/PRD-v3.3-return-to-mercy.md`.

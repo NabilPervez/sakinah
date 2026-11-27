@@ -8,6 +8,7 @@ import '../../faith.css';
 interface Row { to: string; title: string; meta: string; blurb: string }
 const SECTIONS: { label: string; rows: Row[] }[] = [
   { label: 'In the moment', rows: [
+    { to: '/faith/thought-check', title: 'Thought check.', meta: '1 min', blurb: '“I’m a bad Muslim” or “I’m doomed”? Name the trap, read the correction.' },
     { to: '/faith/camel', title: 'Tie your camel.', meta: '1 min', blurb: 'Turn a fear into prep steps, then hand the rest to Allah.' },
     { to: '/faith/dhikr', title: 'Dhikr.', meta: 'Counter', blurb: 'Tasbih counter with the core adhkar and the Names.' },
     { to: '/faith/duas', title: 'Du’a by need.', meta: '120 du’as', blurb: 'The gameplan du’as, plus a du’a for what you feel right now.' },
@@ -15,12 +16,14 @@ const SECTIONS: { label: string; rows: Row[] }[] = [
     { to: '/faith/mercies', title: 'Mercies journal.', meta: 'Hope', blurb: 'Times He came through — pull one up when dread runs ahead.' },
   ] },
   { label: 'Daily', rows: [
+    { to: '/faith/two-halves', title: 'Two halves.', meta: 'Night', blurb: 'Not your failures — one moment of sabr, one blessing of shukr.' },
     { to: '/reflect/muhasabah', title: 'Muhasabah.', meta: '3 min', blurb: 'Morning intention, nightly review — al-Ghazali’s four stages.' },
     { to: '/faith/quran', title: 'Qur’an plan.', meta: '15 min', blurb: 'Today’s passage and why it fits.' },
     { to: '/faith/listen', title: 'Listen.', meta: '114 surahs', blurb: 'Recitation with translation, repeat a verse, three reciters.' },
     { to: '/faith/names', title: 'Names of Allah.', meta: '99', blurb: 'Five anchor Names for your struggles, and all 99.' },
   ] },
   { label: 'Understand the why', rows: [
+    { to: '/faith/foundations', title: 'Return to mercy.', meta: '6', blurb: 'Why your mind slips into despair, and the beliefs that answer it.' },
     { to: '/faith/deliverances', title: 'The Deliverances.', meta: '10 books', blurb: 'al-Ghazali’s Munjiyat — one book a week, each linked to a tool.' },
     { to: '/faith/shifts', title: 'Mindset shifts.', meta: '5', blurb: 'From → To, with the text behind each.' },
     { to: '/faith/study', title: 'Study.', meta: '6 lessons', blurb: 'Fear, tawakkul, qadr, muhasabah, presence, husn al-dhann.' },

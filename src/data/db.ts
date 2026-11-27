@@ -110,6 +110,8 @@ export interface DhikrLog { id?: number; dhikrId: string; count: number; target:
 /** Reflect › Muhasabah: one row per day (al-Ghazali's four stages). */
 export interface MuhasabahDay { id?: number; date: string; intention: string; well: string; slip: string; release: string; createdAt: number }
 export interface TawbahLog { id?: number; date: string; at: number; deed: string }
+/** Faith › Two-halves nightly audit (v3.3): one sabr moment, one shukr. */
+export interface NightAudit { id?: number; date: string; sabr: string; shukr: string; createdAt: number }
 export interface Mercy { id?: number; text: string; createdAt: number }
 export interface QuranLog { id?: number; passageId: string; date: string }
 export interface WeeklySigns { id?: number; weekOf: string; scores: Record<string, number>; createdAt: number }
@@ -124,6 +126,7 @@ class SerenityDB extends Dexie {
   customCards!: Table<CustomCard>;
   tawbahLogs!: Table<TawbahLog>;
   mercies!: Table<Mercy>;
+  nightAudits!: Table<NightAudit>;
   fears!: Table<Fear>;
   dhikrLogs!: Table<DhikrLog>;
   muhasabah!: Table<MuhasabahDay>;
@@ -187,6 +190,10 @@ class SerenityDB extends Dexie {
     this.version(7).stores({
       tawbahLogs: '++id, at, date',
       mercies: '++id, createdAt',
+    });
+    // v8 — additive: Return to Mercy (Nabil, 2026-11-26).
+    this.version(8).stores({
+      nightAudits: '++id, date, createdAt',
     });
   }
 }
@@ -295,3 +302,8 @@ export const countTawbah = () => db.tawbahLogs.count();
 export const getMercies = () => db.mercies.orderBy('createdAt').reverse().toArray();
 export const addMercy = (text: string) => db.mercies.add({ text, createdAt: Date.now() });
 export const deleteMercy = (id: number) => db.mercies.delete(id);
+export const getNightAudits = () => db.nightAudits.orderBy('createdAt').reverse().limit(14).toArray();
+export const saveNightAudit = async (a: Omit<NightAudit, 'id' | 'createdAt'>) => {
+  const ex = await db.nightAudits.where('date').equals(a.date).first();
+  return ex?.id ? db.nightAudits.update(ex.id, a) : db.nightAudits.add({ ...a, createdAt: Date.now() });
+};
