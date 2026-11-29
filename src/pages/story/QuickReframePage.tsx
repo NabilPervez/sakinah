@@ -41,7 +41,7 @@ export default function QuickReframePage() {
       <Toast message={toast.message} show={toast.show} />
       <TopBar title="Reflect" icon="auto_stories" />
       <div className="pr-page">
-        <Link to="/reflect" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Reflect</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
         <header className="pr-hero">
           <h1 className="pr-h1">Reframe it. <span>Find the good.</span></h1>
           <p className="pr-lede">Write what happened, just the facts. Then the version that helps you.</p>

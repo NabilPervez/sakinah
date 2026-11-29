@@ -21,7 +21,7 @@ export default function DuasPage() {
     <>
       <TopBar title="Du’as" icon="volunteer_activism" />
       <div className="pr-page" ref={ref}>
-        <Link to="/faith" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Faith</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
         <header className="pr-hero" data-rise>
           <h1 className="pr-h1">Ask Him. <span>By name, for what you need.</span></h1>
         </header>

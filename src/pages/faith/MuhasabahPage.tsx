@@ -58,7 +58,7 @@ export default function MuhasabahPage() {
       <Toast message={toast.message} show={toast.show} />
       <TopBar title="Muhasabah" icon="nights_stay" />
       <div className="pr-page" ref={ref}>
-        <Link to="/reflect" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Reflect</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
         <header className="pr-hero" data-rise>
           <h1 className="pr-h1">Account for the day. <span>Gently.</span></h1>
           <p className="pr-lede">“The wise one holds himself to account and works for what comes after death.”</p>

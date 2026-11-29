@@ -121,6 +121,9 @@ export interface ReframeUse { id?: number; cardId: string; at: number; date: str
 /** Reflect › a card the user wrote. */
 export interface CustomCard { id?: number; title: string; situation: string; action: string; negative: string; positive: string; reward: string; textNote: string; createdAt: number }
 
+/** Journal › a free one-line note (v9, guided redesign 2026-11-29). */
+export interface JournalNote { id?: number; text: string; createdAt: number; date: string; prompt?: string }
+
 class SerenityDB extends Dexie {
   reframeUses!: Table<ReframeUse>;
   customCards!: Table<CustomCard>;
@@ -142,6 +145,7 @@ class SerenityDB extends Dexie {
   distractionResets!: Table<DistractionReset>;
   judgments!: Table<Judgment>;
   quickReframes!: Table<QuickReframe>;
+  journalNotes!: Table<JournalNote>;
 
   constructor() {
     super('SakinahDB');
@@ -194,6 +198,10 @@ class SerenityDB extends Dexie {
     // v8 — additive: Return to Mercy (Nabil, 2026-11-26).
     this.version(8).stores({
       nightAudits: '++id, date, createdAt',
+    });
+    // v9 — additive: Journal one-line notes (guided redesign, 2026-11-29).
+    this.version(9).stores({
+      journalNotes: '++id, createdAt, date',
     });
   }
 }
@@ -307,3 +315,6 @@ export const saveNightAudit = async (a: Omit<NightAudit, 'id' | 'createdAt'>) =>
   const ex = await db.nightAudits.where('date').equals(a.date).first();
   return ex?.id ? db.nightAudits.update(ex.id, a) : db.nightAudits.add({ ...a, createdAt: Date.now() });
 };
+
+export const addJournalNote = (n: Omit<JournalNote, 'id'>) => db.journalNotes.add(n);
+export const getJournalNotesForDate = (date: string) => db.journalNotes.where('date').equals(date).toArray();

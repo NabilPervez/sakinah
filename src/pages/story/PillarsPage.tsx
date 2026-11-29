@@ -41,7 +41,7 @@ export default function PillarsPage() {
       <Toast message={toast.message} show={toast.show} />
       <TopBar title="Four Pillars" icon="foundation" />
       <div className="story-page">
-        <Link to="/reflect" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Reflect</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
         <p className="story-lead">{new Date().getDay() === 5 ? 'It\u2019s Friday — close out the week.' : 'Your Friday reflection. Write it any day if Friday slips.'} Week of {weekStart}. Any entry counts.</p>
 
         <div className="pillar-grid">

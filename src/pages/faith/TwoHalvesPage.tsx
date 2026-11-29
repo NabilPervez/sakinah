@@ -27,7 +27,7 @@ export default function TwoHalvesPage() {
     <>
       <TopBar title="Two halves" icon="contrast" />
       <div className="pr-page" ref={ref}>
-        <Link to="/faith" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Faith</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
         <header className="pr-hero" data-rise>
           <h1 className="pr-h1">Don’t tally failures. <span>Record two halves.</span></h1>
           <Arabic>إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ</Arabic>

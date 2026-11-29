@@ -12,7 +12,7 @@ export default function FoundationsPage() {
     <>
       <TopBar title="Return to mercy" icon="favorite" />
       <div className="pr-page" ref={ref}>
-        <Link to="/faith" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Faith</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
         <header className="pr-hero" data-rise>
           <h1 className="pr-h1">Why the mind slips into despair. <span>And what answers it.</span></h1>
           <p className="pr-lede">The core issue is theological perfectionism leading to emotional misinterpretation: confusing human reactions with spiritual betrayal, and treating deeds as a purchase contract rather than a relationship of mercy. Islam does not demand an emotional flatline; it asks for striving (Mujāhadah), sincerity (Ikhlāṣ), and returning (Tawbah).</p>

@@ -16,7 +16,7 @@ export default function DeliverancesPage() {
     <>
       <TopBar title="Deliverances" icon="spa" />
       <div className="pr-page" ref={ref}>
-        <Link to="/faith" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Faith</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
         <header className="pr-hero" data-rise>
           <h1 className="pr-h1">Ten ways the heart is saved. <span>One a week.</span></h1>
           <p className="pr-lede">The fourth quarter of al-Ghazali’s Iḥyā’, the Munjiyāt, each book matched to a tool here.</p>

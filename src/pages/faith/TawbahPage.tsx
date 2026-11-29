@@ -32,7 +32,7 @@ export default function TawbahPage() {
     <>
       <TopBar title="Tawbah" icon="restart_alt" />
       <div className="pr-page" ref={ref}>
-        <Link to="/faith" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Faith</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
 
         {step === 0 && (
           <section className="flow" data-rise>

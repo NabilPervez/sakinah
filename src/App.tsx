@@ -4,9 +4,12 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import AppShell from './components/AppShell';
 import ChecklistPage from './pages/ChecklistPage';
+import TodayPage from './pages/buddy/TodayPage';
+import FeelPage from './pages/buddy/FeelPage';
+import JournalPage from './pages/buddy/JournalPage';
+import LibraryPage from './pages/buddy/LibraryPage';
 import SosPage from './pages/SosPage';
 import AnalyticsPage from './pages/AnalyticsPage';
-import StoryHubPage from './pages/story/StoryHubPage';
 import ReframePage from './pages/story/ReframePage';
 import LedgerPage from './pages/story/LedgerPage';
 import PillarsPage from './pages/story/PillarsPage';
@@ -21,7 +24,6 @@ import { lazy, Suspense } from 'react';
 const ThoughtCheckPage = lazy(() => import('./pages/faith/ThoughtCheckPage'));
 const TwoHalvesPage = lazy(() => import('./pages/faith/TwoHalvesPage'));
 const FoundationsPage = lazy(() => import('./pages/faith/FoundationsPage'));
-const FaithHubPage = lazy(() => import('./pages/faith/FaithHubPage'));
 const CamelPage = lazy(() => import('./pages/faith/CamelPage'));
 const DhikrPage = lazy(() => import('./pages/faith/DhikrPage'));
 const DuasPage = lazy(() => import('./pages/faith/DuasPage'));
@@ -80,9 +82,13 @@ export default function App() {
       
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Navigate to="/today" replace />} />
-          <Route path="/today" element={<PageTransition><ChecklistPage /></PageTransition>} />
+          <Route path="/today" element={<PageTransition><TodayPage /></PageTransition>} />
+          <Route path="/today/all" element={<PageTransition><ChecklistPage /></PageTransition>} />
+          <Route path="/feel" element={<PageTransition><FeelPage /></PageTransition>} />
+          <Route path="/journal" element={<PageTransition><JournalPage /></PageTransition>} />
+          <Route path="/library" element={<PageTransition><LibraryPage /></PageTransition>} />
           <Route path="/practice" element={<PageTransition><PracticePage /></PageTransition>} />
-          <Route path="/reflect" element={<PageTransition><StoryHubPage /></PageTransition>} />
+          <Route path="/reflect" element={<Navigate to="/library" replace />} />
           <Route path="/reflect/quick" element={<PageTransition><QuickReframePage /></PageTransition>} />
           <Route path="/reflect/reframe" element={<PageTransition><ReframePage /></PageTransition>} />
           <Route path="/reflect/cards" element={<PageTransition><CardsPage /></PageTransition>} />
@@ -90,7 +96,7 @@ export default function App() {
           <Route path="/reflect/gratitude" element={<PageTransition><GratitudePage /></PageTransition>} />
           <Route path="/reflect/ledger" element={<PageTransition><LedgerPage /></PageTransition>} />
           <Route path="/reflect/pillars" element={<PageTransition><PillarsPage /></PageTransition>} />
-          <Route path="/faith" element={<PageTransition><FaithHubPage /></PageTransition>} />
+          <Route path="/faith" element={<Navigate to="/library" replace />} />
           <Route path="/faith/camel" element={<PageTransition><CamelPage /></PageTransition>} />
           <Route path="/faith/dhikr" element={<PageTransition><DhikrPage /></PageTransition>} />
           <Route path="/faith/duas" element={<PageTransition><DuasPage /></PageTransition>} />
@@ -115,10 +121,10 @@ export default function App() {
           {/* Old routes → new IA (2026-11-03) */}
           <Route path="/checklist" element={<Navigate to="/today" replace />} />
           <Route path="/present" element={<Navigate to="/practice" replace />} />
-          <Route path="/tools" element={<Navigate to="/practice" replace />} />
+          <Route path="/tools" element={<Navigate to="/library" replace />} />
           <Route path="/analytics" element={<Navigate to="/progress" replace />} />
-          <Route path="/story" element={<Navigate to="/reflect" replace />} />
-          <Route path="/story/:sub" element={<Navigate to="/reflect" replace />} />
+          <Route path="/story" element={<Navigate to="/library" replace />} />
+          <Route path="/story/:sub" element={<Navigate to="/library" replace />} />
           <Route path="*" element={<Navigate to="/today" replace />} />
         </Routes>
       

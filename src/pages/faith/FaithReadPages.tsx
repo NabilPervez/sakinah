@@ -11,7 +11,7 @@ import { streak } from '../present/presentUtils';
 import '../../present.css';
 import '../../faith.css';
 
-const Back = () => <Link to="/faith" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Faith</Link>;
+const Back = () => <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>;
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /** Qur'an listening plan (gameplan Part II §4). Audio links out to quran.com. */

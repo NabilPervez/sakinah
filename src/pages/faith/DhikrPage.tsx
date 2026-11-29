@@ -33,7 +33,7 @@ export default function DhikrPage() {
     <>
       <TopBar title="Dhikr" icon="radio_button_checked" />
       <div className="pr-page" ref={ref}>
-        <Link to="/faith" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Faith</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
         <section className="flow" data-rise>
           <Arabic size="lg">{sel.arabic}</Arabic>
           <p className="pr-row-title">{sel.transliteration}</p>

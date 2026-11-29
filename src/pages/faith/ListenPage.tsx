@@ -60,7 +60,7 @@ function ListenView() {
     <>
       <TopBar title="Listen" icon="headphones" />
       <div className="pr-page" ref={ref}>
-        <Link to="/faith" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Faith</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
         <header className="pr-hero" data-rise>
           <h1 className="pr-h1">Listen, and be silent. <span>Mercy follows.</span></h1>
           <p className="pr-lede">“When the Qur’an is recited, listen to it and be silent, so that you may receive mercy.”</p>

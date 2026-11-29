@@ -25,7 +25,7 @@ export default function NamesPage() {
     <>
       <TopBar title="Names of Allah" icon="star" />
       <div className="pr-page" ref={ref}>
-        <Link to="/faith" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Faith</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
         <header className="pr-hero" data-rise>
           <h1 className="pr-h1">Know Him by name. <span>Call Him by name.</span></h1>
           <p className="pr-lede">“To Allah belong the best names, so invoke Him by them.”</p>

@@ -25,7 +25,7 @@ export default function MerciesPage() {
     <>
       <TopBar title="Mercies" icon="volunteer_activism" />
       <div className="pr-page" ref={ref}>
-        <Link to="/faith" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Faith</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
         <header className="pr-hero" data-rise>
           <h1 className="pr-h1">He came through before. <span>Write it down.</span></h1>
           <p className="pr-lede">When dread runs ahead of you, hope needs evidence. Keep a record of times Allah rescued, provided or eased things for you.</p>

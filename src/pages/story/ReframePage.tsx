@@ -56,7 +56,7 @@ export default function ReframePage() {
       <Toast message={toast.message} show={toast.show} />
       <TopBar title="Reframe" icon="edit_note" />
       <div className="story-page">
-        <Link to="/reflect" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Reflect</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
 
         <div className="step-header">
           <div className="step-dots" aria-label={`Step ${step + 1} of 4`}>

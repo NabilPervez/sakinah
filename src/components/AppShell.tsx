@@ -7,12 +7,12 @@ interface NavItem {
   label: string;
 }
 
+// Guided redesign (2026-11-29): four tabs. Progress + settings live behind the You button.
 const NAV_ITEMS: NavItem[] = [
-  { to: '/today', icon: 'today', label: 'Today' },
-  { to: '/practice', icon: 'self_improvement', label: 'Practice' },
-  { to: '/faith', icon: 'mosque', label: 'Faith' },
-  { to: '/reflect', icon: 'auto_stories', label: 'Reflect' },
-  { to: '/progress', icon: 'monitoring', label: 'Progress' },
+  { to: '/today', icon: 'wb_sunny', label: 'Today' },
+  { to: '/feel', icon: 'favorite', label: 'Feel' },
+  { to: '/journal', icon: 'edit_note', label: 'Journal' },
+  { to: '/library', icon: 'local_library', label: 'Library' },
 ];
 
 export default function AppShell({ children }: { children: React.ReactNode }) {

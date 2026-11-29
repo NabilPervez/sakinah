@@ -41,7 +41,7 @@ export default function GratitudePage() {
       <Toast message={toast.message} show={toast.show} />
       <TopBar title="Gratitude" icon="favorite" />
       <div className="story-page">
-        <Link to="/reflect" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Reflect</Link>
+        <Link to="/library" className="back-link"><span className="material-symbols-outlined">arrow_back</span>Library</Link>
         <p className="story-lead">Three things from today. Small counts.{run > 1 ? ` ${run} nights in a row.` : ''}</p>
 
         <div className="card prompt-card">
