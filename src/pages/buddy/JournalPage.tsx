@@ -56,6 +56,7 @@ export default function JournalPage() {
   const [date, setDate] = useState(today);
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [line, setLine] = useState('');
+  const [kind, setKind] = useState('All');
   const { toast, showToast } = useToast();
 
   useEffect(() => { let live = true; loadDay(date).then((e) => { if (live) setEntries(e); }); return () => { live = false; }; }, [date]);
@@ -70,6 +71,8 @@ export default function JournalPage() {
     showToast('Saved');
   };
 
+  const kinds = entries ? ['All', ...Array.from(new Set(entries.map((e) => e.kind.split(' · ')[0])))] : ['All'];
+  const shown = entries?.filter((e) => kind === 'All' || e.kind.startsWith(kind)) ?? null;
   const isToday = date === today;
   const label = isToday ? 'today' : new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
 
@@ -90,25 +93,32 @@ export default function JournalPage() {
           </button>
         </div>
 
-        <nav className="bd-prompts" aria-label="Guided journals">
+        <nav className="bd-grid" aria-label="Guided journals">
           {PROMPTS.map((p) => (
             <Link key={p.to} to={p.to} className="bd-prompt"><b>{p.title}</b><span className="bd-sm bd-mut">{p.meta}</span></Link>
           ))}
         </nav>
 
         <div className="bd-between">
-          <button className="bd-link" onClick={() => setDate(shiftDate(date, -1))}>‹ Earlier</button>
-          {!isToday && <button className="bd-link" onClick={() => setDate(shiftDate(date, 1))}>Later ›</button>}
+          <button className="bd-link" onClick={() => { setDate(shiftDate(date, -1)); setKind('All'); }}>‹ Earlier</button>
+          <input type="date" className="bd-date" aria-label="Jump to a day" value={date} max={today} onChange={(e) => { if (e.target.value) { setDate(e.target.value); setKind('All'); } }} />
+          <button className="bd-link" disabled={isToday} style={{ visibility: isToday ? 'hidden' : 'visible' }} onClick={() => { setDate(shiftDate(date, 1)); setKind('All'); }}>Later ›</button>
         </div>
+
+        {kinds.length > 2 && (
+          <div className="bd-chips" role="tablist" aria-label="Filter entries">
+            {kinds.map((k) => <button key={k} role="tab" aria-selected={kind === k} className={`bd-chip${kind === k ? ' on' : ''}`} onClick={() => setKind(k)}>{k}</button>)}
+          </div>
+        )}
 
         {entries && entries.length === 0 && (
           <div className="bd-card bd-tint">
             <p className="bd-sm" style={{ color: 'var(--accent-800)' }}>{isToday ? 'Nothing yet today. One line is enough to start.' : 'Nothing written this day.'}</p>
           </div>
         )}
-        {entries && entries.length > 0 && (
+        {shown && shown.length > 0 && (
           <ol className="bd-tl">
-            {entries.map((e, i) => (
+            {shown.map((e, i) => (
               <li key={`${e.at}-${i}`} className="bd-ev">
                 <span className="bd-ev-t">{new Date(e.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</span>
                 <span className="bd-rail" aria-hidden="true"><i className={e.soft ? 'soft' : ''} /><b /></span>

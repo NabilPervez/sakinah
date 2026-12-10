@@ -51,12 +51,30 @@ const SHELVES: Shelf[] = [
   ] },
 ];
 
+// Recently opened tools (2026-12-10: less scrolling, find things fast). Per-device, best effort.
+const RECENT_KEY = 'sakinah:library-recent';
+const readRecent = (): string[] => { try { return JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]'); } catch { return []; } };
+const itemKey = (i: Item) => `${i.to}|${i.title}`;
+const ALL_ITEMS = SHELVES.flatMap((s) => s.items);
+
 export default function LibraryPage() {
   const [q, setQ] = useState('');
+  const [shelf, setShelf] = useState<string>('All');
+  const [recent, setRecent] = useState<string[]>(readRecent);
   const query = q.trim().toLowerCase();
-  const shelves = useMemo(() => (query
-    ? SHELVES.map((s) => ({ ...s, items: s.items.filter((i) => `${i.title} ${i.blurb} ${s.label}`.toLowerCase().includes(query)) })).filter((s) => s.items.length)
-    : SHELVES), [query]);
+  const shelves = useMemo(() => {
+    if (query) return SHELVES.map((s) => ({ ...s, items: s.items.filter((i) => `${i.title} ${i.blurb} ${s.label}`.toLowerCase().includes(query)) })).filter((s) => s.items.length);
+    return shelf === 'All' ? SHELVES : SHELVES.filter((s) => s.label === shelf);
+  }, [query, shelf]);
+  const recentItems = recent.map((k) => ALL_ITEMS.find((i) => itemKey(i) === k)).filter(Boolean) as Item[];
+  const remember = (i: Item) => {
+    const next = [itemKey(i), ...recent.filter((k) => k !== itemKey(i))].slice(0, 4);
+    setRecent(next);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(next)); } catch { /* storage unavailable */ }
+  };
+  const tile = (i: Item) => (
+    <Link key={`${i.to}-${i.title}`} to={i.to} onClick={() => remember(i)} className={`bd-tile${i.hot ? ' hot' : ''}`}><b>{i.title}</b><span>{i.meta}</span></Link>
+  );
 
   return (
     <>
@@ -70,15 +88,24 @@ export default function LibraryPage() {
           <span className="material-symbols-outlined" style={{ fontSize: 20, color: 'var(--ink-2)' }} aria-hidden="true">search</span>
           <input type="search" aria-label="Search tools" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: du’a, sleep, fear…" />
         </label>
+        {!query && (
+          <div className="bd-chips" role="tablist" aria-label="Shelves">
+            {['All', ...SHELVES.map((x) => x.label)].map((l) => (
+              <button key={l} role="tab" aria-selected={shelf === l} className={`bd-chip${shelf === l ? ' on' : ''}`} onClick={() => setShelf(l)}>{l}</button>
+            ))}
+          </div>
+        )}
+        {!query && shelf === 'All' && recentItems.length > 0 && (
+          <section className="bd-shelf" aria-label="Recent">
+            <h2>Recent</h2>
+            <div className="bd-grid">{recentItems.map(tile)}</div>
+          </section>
+        )}
         {shelves.length === 0 && <p className="bd-sm bd-mut">Nothing matches “{q}”.</p>}
         {shelves.map((s) => (
           <section key={s.label} className="bd-shelf" aria-label={s.label}>
             <div className="bd-between"><h2>{s.label}</h2><span className="bd-sm bd-mut">{s.items.length}</span></div>
-            <div className="bd-tiles">
-              {s.items.map((i) => (
-                <Link key={`${i.to}-${i.title}`} to={i.to} className={`bd-tile${i.hot ? ' hot' : ''}`}><b>{i.title}</b><span>{i.meta}</span></Link>
-              ))}
-            </div>
+            <div className="bd-grid">{s.items.map(tile)}</div>
           </section>
         ))}
       </div>
