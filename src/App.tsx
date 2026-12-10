@@ -39,6 +39,7 @@ const StudyPage = lazy(() => import('./pages/faith/FaithReadPages').then((m) => 
 const ListenPage = lazy(() => import('./pages/faith/ListenPage'));
 const HomePage = lazy(() => import('./pages/faith/FaithReadPages').then((m) => ({ default: m.HomePage })));
 import Onboarding from './components/Onboarding';
+import MorningCreed from './components/MorningCreed';
 import RemindersPage from './pages/RemindersPage';
 import ReminderEngine from './components/ReminderEngine';
 import UpdatePrompt from './components/UpdatePrompt';
@@ -79,6 +80,7 @@ export default function App() {
       <ReminderEngine />
       <UpdatePrompt />
       <Onboarding />
+      <MorningCreed />
       
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Navigate to="/today" replace />} />
